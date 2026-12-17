@@ -1,0 +1,95 @@
+#include <stdio.h>
+
+#define MAX_M 10
+#define MAX_N 10
+
+void printMatrix(double A[MAX_M][MAX_N], int m, int n) {
+    printf("\nМатриця A[%d][%d] (рядки впорядковано за незбільшенням):\n", m, n);
+    for (int i = 0; i < m; i++) {
+        printf("Рядок %2d: ", i);
+        for (int j = 0; j < n; j++) {
+            printf("%7.2f ", A[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int binarySearchNonIncreasing(const double row[], int n, double target) {
+    int left = 0;
+    int right = n - 1;
+
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+
+        if (row[mid] == target) {
+            return mid; 
+        } else if (target > row[mid]) {
+            right = mid - 1;
+        } else {
+            left = mid + 1;
+        }
+    }
+
+    return -1;
+}
+
+void searchInMatrix(double A[MAX_M][MAX_N], int m, int n, double x) {
+    printf("\nРезультати пошуку X = %.2f:\n", x);
+    int foundAny = 0;
+
+    for (int i = 0; i < m; i++) {
+        int col = binarySearchNonIncreasing(A[i], n, x);
+        if (col != -1) {
+            printf("  - Рядок %d: ПРИСУТНЄ, координати [%d][%d] (значення %.2f)\n",
+                   i, i, col, A[i][col]);
+            foundAny = 1;
+        } else {
+            printf("  - Рядок %d: ВІДСУТНЄ\n", i);
+        }
+    }
+
+    if (!foundAny) {
+        printf("Число %.2f не знайдено в жодному рядку матриці.\n", x);
+    }
+}
+
+void runTestSuite(void) {
+    int tm = 4, tn = 7;
+    double testA[MAX_M][MAX_N] = {
+        { 15.5,  12.0,  12.0,  12.0,   8.5,   4.0,   1.0}, 
+        { 25.0,  25.0,  18.2,  10.0,   5.5,   2.0,  -3.5}, 
+        { 30.0,  21.0,  14.0,   9.5,   6.0,  -7.25, -7.25},
+        { 100.0, 80.0,  60.0,  40.0,  20.0,   0.0, -10.0}  
+    };
+
+    printf("=== РЕЖИМ ТЕСТУВАННЯ (матриця %dx%d) ===\n", tm, tn);
+    printMatrix(testA, tm, tn);
+
+    searchInMatrix(testA, tm, tn, 12.0);
+    searchInMatrix(testA, tm, tn, 25.0);
+    searchInMatrix(testA, tm, tn, -7.25);
+    searchInMatrix(testA, tm, tn, 99.9);
+    printf("=========================================\n\n");
+}
+
+int main(void) {
+    runTestSuite();
+
+    int m = 7;
+    int n = 8;
+    double A[MAX_M][MAX_N] = {
+        { 50.0,  42.5,  31.0,  15.5,  15.5,  15.5,   4.0,  -2.5},
+        { 64.0,  64.0,  48.0,  35.0,  22.5,  11.0,   3.5,   0.0},
+        { 90.0,  75.5,  60.0,  45.0,  30.0,  18.5,   9.0,  -4.5},
+        { 12.5,  10.0,   8.0,   6.5,   5.0,   3.0,   1.5, -15.5},
+        { 88.0,  70.0,  55.0,  40.0,  25.0,  15.5,   2.0,  -1.0},
+        { 40.0,  33.0,  27.5,  19.0,  12.0,   7.5,   3.0, -15.5},
+        { 20.0,  15.5,  12.0,   8.0,   4.5,   1.0,  -5.0,  -9.5}
+    };
+
+    printMatrix(A, m, n);
+
+    double x;
+    
+    return 0;
+}
