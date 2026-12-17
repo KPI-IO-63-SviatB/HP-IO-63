@@ -1,0 +1,95 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define M 7
+#define N 8
+
+void sortFirstRowOddPositionsAlg1(int a[][N], int m, int n) {
+    if (m <= 0 || n <= 0) {
+        return;
+    }
+
+    int count = (n + 1) / 2;
+    int i, j, k;
+    int T;
+
+    for (i = 1; i < count; i++) {
+        T = a[0][2 * i];
+
+        j = 0;
+        while (j < i && a[0][2 * j] < T) {
+            j = j + 1;
+        }
+
+        for (k = i - 1; k >= j; k--) {
+            a[0][2 * (k + 1)] = a[0][2 * k];
+        }
+
+        a[0][2 * j] = T;
+    }
+}
+
+void printMatrix(const int a[][N], int m, int n) {
+    for (int r = 0; r < m; r++) {
+        for (int c = 0; c < n; c++) {
+            printf("%4d", a[r][c]);
+        }
+        printf("\n");
+    }
+}
+
+void runTestCase(const char *title, int a[][N], int m, int n) {
+    printf("============================================================\n");
+    printf("%s\n", title);
+    printf("Початкова матриця:\n");
+    printMatrix(a, m, n);
+
+    sortFirstRowOddPositionsAlg1(a, m, n);
+
+    printf("\nМатриця після сортування (непарні позиції 1-го рядка за незменшенням):\n");
+    printMatrix(a, m, n);
+}
+
+int main(void) {
+    srand((unsigned int)time(NULL));
+
+    int testSorted[M][N] = {
+        {  2, 91,  5, 92,  8, 93, 12, 94},
+        { 11, 12, 13, 14, 15, 16, 17, 18},
+        { 21, 22, 23, 24, 25, 26, 27, 28},
+        { 31, 32, 33, 34, 35, 36, 37, 38},
+        { 41, 42, 43, 44, 45, 46, 47, 48},
+        { 51, 52, 53, 54, 55, 56, 57, 58},
+        { 61, 62, 63, 64, 65, 66, 67, 68}
+    };
+
+    int testRandom[M][N] = {
+        {  0, 50,  0, 60,  0, 70,  0, 80},
+        { 10, 15, 20, 25, 30, 35, 40, 45},
+        { -5,  0,  5, 10, -10, 2,  8, -1},
+        {  4,  4,  2,  2,  9,  9,  1,  1},
+        { 12, 22, 32, 42, 52, 62, 72, 82},
+        { 85, 75, 65, 55, 45, 35, 25, 15},
+        {  1,  2,  3,  4,  5,  6,  7,  8}
+    };
+    for (int c = 0; c < N; c += 2) {
+        testRandom[0][c] = (rand() % 41) - 10; 
+    }
+
+    int testReversed[M][N] = {
+        { 20, 101, 14, 102,  7, 103, -3, 104},
+        {  5, 10, 15, 20, 25, 30, 35, 40},
+        {  8,  7,  6,  5,  4,  3,  2,  1},
+        {  9,  8,  7,  6,  5,  4,  3,  2},
+        {  3,  6,  9, 12, 15, 18, 21, 24},
+        { 16, 14, 12, 10,  8,  6,  4,  2},
+        { 19, 17, 15, 13, 11,  9,  7,  5}
+    };
+
+    runTestCase("Випадок 1: Вже відсортований початковий стан", testSorted, M, N);
+    runTestCase("Випадок 2: Невідсортований початковий стан (випадкові числа)", testRandom, M, N);
+    runTestCase("Випадок 3: Обернено відсортований початковий стан", testReversed, M, N);
+
+    return 0;
+}
